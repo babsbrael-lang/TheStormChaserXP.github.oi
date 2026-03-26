@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Tornado Chaiser</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: linear-gradient(270deg, #2a0845, #6441a5, #2a0845);
+      background-size: 600% 600%;
+      animation: bgMove 10s ease infinite;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    header {
+      position: fixed;
+      top: 60px;
+      width: 100%;
+      background: rgba(30, 41, 59, 0.8);
+      padding: 20px;
+      text-align: center;
+      z-index: 500;
+      backdrop-filter: blur(8px);
+    }
+
+    nav {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      background: rgba(15, 23, 42, 0.9);
+      padding: 15px;
+      backdrop-filter: blur(10px);
+      z-index: 1000;
+    }
+
+    nav a {
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      padding: 10px 15px;
+      border-radius: 8px;
+      transition: 0.3s;
+      background: #4c1d95;
+      cursor: pointer;
+    }
+
+    nav a:hover {
+      background: #a855f7;
+      transform: scale(1.05);
+    }
+
+    nav a.active {
+      background: #c084fc;
+      color: black;
+    }
+
+    section {
+      position: absolute;
+      top: 120px;
+      left: 0;
+      width: 100%;
+      height: calc(100vh - 120px);
+      padding: 40px;
+      display: none;
+      animation: fade 0.5s ease;
+    }
+
+    #about { background: linear-gradient(270deg, #000000, #4c1d95, #000000); background-size: 600% 600%; animation: bgMove 8s ease infinite; border-radius: 20px; }
+    #posts { background: linear-gradient(270deg, #3b0764, #9333ea, #3b0764); background-size: 600% 600%; animation: bgMove 8s ease infinite; border-radius: 20px; }
+    #art { background: linear-gradient(270deg, #1a032d, #6b21a8, #1a032d); background-size: 600% 600%; animation: bgMove 12s ease infinite; border-radius: 20px; }
+
+    .channel-box { display: flex; align-items: center; gap: 20px; background: rgba(0,0,0,0.6); padding: 20px; border-radius: 15px; backdrop-filter: blur(8px); max-width: 600px; margin-bottom: 20px; }
+    .channel-box img { width: 120px; height: 120px; border-radius: 50%; border: 3px solid #c084fc; transition: 0.3s; }
+    .channel-box img:hover { transform: scale(1.1); box-shadow: 0 0 20px #a855f7; }
+    .channel-box a { display: block; margin-top: 8px; color: #c084fc; text-decoration: none; font-weight: bold; }
+    .channel-box a:hover { text-decoration: underline; }
+
+    .gallery { margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fill, minmax(120px, 1fr)); gap: 10px; }
+    .gallery img { width: 100%; border-radius: 10px; transition: 0.3s; }
+    .gallery img:hover { transform: scale(1.1); }
+
+    section.active { display: block; }
+    h2 { color: #e9d5ff; }
+    .card { background: rgba(30, 41, 59, 0.8); padding: 15px; margin: 10px 0; border-radius: 10px; }
+    input, textarea { width: 100%; padding: 10px; margin-top: 10px; border-radius: 5px; border: none; }
+    button { margin-top: 10px; padding: 10px 15px; background: #a855f7; border: none; color: white; cursor: pointer; border-radius: 5px; }
+    table { width: 100%; border-collapse: collapse; margin-top: 20px; background: rgba(0,0,0,0.4); border-radius: 10px; }
+    th, td { padding: 12px; text-align: center; }
+    th { background: #7e22ce; }
+    tr:hover { background: rgba(168,85,247,0.2); }
+
+    @keyframes fade { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a onclick="showPage('about')" class="active">О канале</a>
+  <a onclick="showPage('posts')">Новые видео</a>
+  <a onclick="showPage('schedule')">Расписание</a>
+  <a onclick="showPage('art')">Арты</a>
+</nav>
+
+<header>
+  <h1>The Tornado Chaiser</h1>
+  <p>Официальный сайт моего YouTube канала</p>
+</header>
+
+<section id="about" class="active">
+  <h2>О канале</h2>
+  <div class="channel-box">
+    <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTZPmjy4kuqTBuJAiTmvPPMS9EeQwaz7Xbh8g&s">
+    <div>
+      <p>Это мой YouTube канал про торнадо, штормы и интересные видео 🌪️</p>
+      <a href="https://www.youtube.com/@TheTornadoChaiser" target="_blank">YouTube канал</a>
+    </div>
+  </div>
+  <div class="channel-box">
+    <img src="https://play-lh.googleusercontent.com/0oO5sAneb9lJP6l8c6DH4aj6f85qNpplQVHmPmbbBxAukDnlO7DarDW0b-kEIHa8SQ" alt="Discord" style="width:60px;height:60px;border-radius:10px;">
+    <div>
+      <p>Присоединяйтесь к нашему Discord серверу:</p>
+      <a href="https://discord.gg/Y8ua5q7s" target="_blank">Discord сервер</a>
+    </div>
+  </div>
+</section>
+
+<section id="posts">
+  <h2>Новые видео</h2>
+  <div class="card">Видео 1</div>
+  <div class="card">Видео 2</div>
+</section>
+
+<section id="schedule">
+  <h2>Расписание</h2>
+  <table>
+    <tr><th>День</th><th>Тип</th><th>Время</th></tr>
+    <tr><td>Понедельник</td><td>Видео</td><td>18:00</td></tr>
+    <tr><td>Среда</td><td>Шортс</td><td>16:00</td></tr>
+    <tr><td>Пятница</td><td>Видео</td><td>19:00</td></tr>
+    <tr><td>Суббота</td><td>Стрим</td><td>20:00</td></tr>
+  </table>
+</section>
+
+<section id="art">
+  <h2>Арты подписчиков</h2>
+  <input type="file" onchange="preview(event)">
+  <textarea placeholder="Описание"></textarea>
+  <button onclick="alert('Сервер пока не подключен 😅')">Загрузить</button>
+  <div class="gallery" id="gallery"></div>
+</section>
+
+<script>
+  function showPage(id) {
+    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('nav a').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  function preview(event) {
+    const file = event.target.files[0];
+    if (!file) return;
+    const img = document.createElement('img');
+    img.src = URL.createObjectURL(file);
+    document.getElementById('gallery').appendChild(img);
+  }
+</script>
+
+</body>
+</html>
